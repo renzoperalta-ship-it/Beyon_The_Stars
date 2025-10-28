@@ -22,9 +22,19 @@ public class SpawnEnemigos : MonoBehaviour
 
     void AstroTrooperSpawn()
     {
+        if (enemigoPrefab == null)
+        {
+            return;
+        }
+
+        if (jugador == null)
+        {
+            return;
+        }
+
         Debug.Log("llego un astro trooper");
+
         Vector3 position = jugador.position;
-        Vector3 posJugador = position;
 
         Vector3 esquinaInferiorIzq = Camera.main.ViewportToWorldPoint(new Vector3(0, 0, Camera.main.nearClipPlane));
         Vector3 esquinaSuperiorDer = Camera.main.ViewportToWorldPoint(new Vector3(1, 1, Camera.main.nearClipPlane));
@@ -39,21 +49,23 @@ public class SpawnEnemigos : MonoBehaviour
 
         switch (borde)
         {
-            case 0: // izquierda
+            case 0:
                 spawnPos = new Vector3(xMin, Random.Range(yMin, yMax), 0);
                 break;
-            case 1: // derecha
+            case 1:
                 spawnPos = new Vector3(xMax, Random.Range(yMin, yMax), 0);
                 break;
-            case 2: // abajo
+            case 2:
                 spawnPos = new Vector3(Random.Range(xMin, xMax), yMin, 0);
                 break;
-            case 3: // arriba
+            case 3:
                 spawnPos = new Vector3(Random.Range(xMin, xMax), yMax, 0);
                 break;
         }
 
         Instantiate(enemigoPrefab, spawnPos, Quaternion.identity);
-        
+
+    
     }
+
 }

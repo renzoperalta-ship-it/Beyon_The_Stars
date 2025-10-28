@@ -4,9 +4,6 @@ public class Player : Entity
 {
     public string playerName = "Murphy";
 
-   
-
-    
 
     private void Update()
     {
@@ -29,10 +26,6 @@ public class Player : Entity
             transform.Translate(movement.normalized * movedistance, Space.World);
         }
     }
-
-
-
-  
 
 
 }

@@ -3,18 +3,13 @@ using UnityEngine;
 public class Enemy : Entity
 {
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.CompareTag("BalaJugador"))
+        if (collision.CompareTag("BalaJugador"))
         {
             Morir();
         }
     }
-
-
-
-
-
 
 }
 
